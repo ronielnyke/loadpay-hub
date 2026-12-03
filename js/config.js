@@ -6,8 +6,10 @@ window.APP_CONFIG = {
   // Firebase Console > Project settings > Your apps > Web app
   firebase: {
     apiKey: 'AIzaSyDjDV5q0vo2wbBzVzEVcke2mtlMOqGUIvs',
-    // On your Netlify site the Google popup shows lambaconnect.netlify.app (needs the 2 setup steps in README section 5).
-    authDomain: location.hostname === 'lambaconnect.netlify.app' ? 'lambaconnect.netlify.app' : 'loadpay-hub.firebaseapp.com',
+    // Same-origin authDomain (the site's own host) so Google sign-in keeps its state in browsers that partition storage.
+    // /__/auth/* is proxied to Firebase by _redirects (Netlify) or served natively (Firebase Hosting).
+    // Only localhost falls back to the default Firebase domain.
+    authDomain: (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || !location.hostname) ? 'loadpay-hub.firebaseapp.com' : location.hostname,
     projectId: 'loadpay-hub',
     storageBucket: 'loadpay-hub.firebasestorage.app',
     messagingSenderId: '345647769736',
